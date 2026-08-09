@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Riddhi!</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            z-index: 2;
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(45deg, #ff477e, #ff9a9e);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+        }
+        .wish-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .music-btn {
+            background: #ff477e;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+        .music-btn:hover {
+            background: #ff6b8b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.6);
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="container">
+        <h1>Happy Birthday Riddhi!</h1>
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="Riddhi">
+        </div>
+        <div class="wish-text">
+            Riddhi, on this special day, I congratulate you from the depths of my heart. May your life always be filled with happiness and success. I want all your dreams to come true, and for you to always keep smiling. The kind of presence brings a different kind of joy to my life. Therefore, I wish that every moment of your life is joyful and that you advance in every field. On this special occasion of your birthday, I want to say that your presence brings a different kind of joy to my life. Whenever I see you or talk to you, a smile naturally comes to my face. You have helped me become a better person. Your thoughts and your personality are truly unparalleled. I know that perhaps you don't look at me that way or have those feelings in your heart for me, but a day to tell you how special you are. May there be a shower of happiness in your every moment, and may you get happiness, prosperity, and success at every step. May God always keep you healthy, and may whatever you wish for be granted to you without even asking. I will always pray for your happiness, whether we stay together or not, may you always prosper. May your every day begin with new hope and a new light. In every journey of life, you find good friends and good people who understand you and support you. In every situation, may you be happy and never let your spirits fall. My best wishes are always with you. Once again, many happy returns of the day!
+        </div>
+        <button class="music-btn" onclick="toggleAudio()">Play Music 🎵</button>
+        <audio id="bgMusic" src="music.mp3" loop></audio>
+    </div>
+    <script>
+        function toggleAudio() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.querySelector('.music-btn');
+            if (audio.paused) { audio.play(); btn.innerText = "Pause Music ⏸️"; }
+            else { audio.pause(); btn.innerText = "Play Music 🎵"; }
+        }
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        const particleCount = 100;
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.r = Math.random() * 6 + 2;
+                this.speedY = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.color = `hsl(${Math.random() * 360}, 100%, 75%)`;
+            }
+            update() {
+                this.y += this.speedY; this.x += this.speedX;
+                if (this.y > canvas.height) { this.y = 0 - this.r; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = this.color; ctx.globalAlpha = this.opacity; ctx.fill(); ctx.globalAlpha = 1;
+            }
+        }
+        for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
